@@ -1,0 +1,80 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Student CRUD</h2>
+
+
+
+  <!-- Form -->
+  <form class="mb-4 border p-3 rounded bg-light">
+    <h2>Add Student</h2>
+    <div class="row g-2">
+      <div class="col-md-3">
+        <input type="text" class="form-control" placeholder="Name" [(ngModel)]="newStudent.firstName" name="name" />
+      </div>
+      <div class="col-md-2">
+        <input type="number" class="form-control" placeholder="Age" [(ngModel)]="newStudent.age" name="age" />
+      </div>
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Major" [(ngModel)]="newStudent.major" name="major" />
+      </div>
+      <div class="col-md-2 text-center">
+        <div class="form-check mt-2">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="newStudent.isActive" name="isActive" />
+          <label class="form-check-label">Active</label>
+        </div>
+      </div>
+      <div class="col-md-1">
+        @if (!isEditing) {
+        <button type="button" class="btn btn-primary w-100" (click)="addStudent()">Add</button>
+        } @else {
+        <button type="button" class="btn btn-success w-100" (click)="updateStudent()">Save</button>
+        }
+      </div>
+    </div>
+
+    @if (isEditing) {
+    <div class="text-end mt-2">
+      <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEdit()">Cancel</button>
+    </div>
+    }
+  </form>
+
+  <!-- Search -->
+  <div class="mb-3">
+    <h2>Search Student By Name</h2>
+    <input type="text" class="form-control" placeholder="Search by name..." [(ngModel)]="searchText" />
+  </div>
+
+
+  <!-- Table -->
+  <table class="table table-bordered table-striped text-center align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Major</th>
+        <th>Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of students | search :searchText; track s.id) {
+      <tr [class.table-success]="s.isActive" [class.table-danger]="!s.isActive">
+        <td>{{ s.id }}</td>
+        <td>{{ s.firstName }}</td>
+        <td>{{ s.age }}</td>
+        <td>{{ s.major }}</td>
+        <td>
+          <span class="badge" [class.bg-success]="s.isActive" [class.bg-danger]="!s.isActive">
+            {{ s.isActive ? 'Yes' : 'No' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editStudent(s)">Edit</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteStudent(s.id)">Delete</button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

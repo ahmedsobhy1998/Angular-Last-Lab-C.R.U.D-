@@ -1,0 +1,29 @@
+<div class="container mt-3">
+  <h3>All Departments</h3>
+  <table class="table table-bordered table-striped table-hover text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Capacity</th>
+        <th>Actions</th> <!-- New column -->
+      </tr>
+    </thead>
+    <tbody>
+      @for (dept of departments; track $index) {
+      <tr>
+        <td>{{ dept.dept_Id }}</td>
+        <td>{{ dept.dept_Name }}</td>
+        <td>{{ dept.dept_Loc }}</td>
+        <td>{{ dept.dept_Cap }}</td>
+        <td class="d-flex justify-content-evenly">
+          <button class="btn btn-info btn" (click)="showDetails(dept)">Details</button>
+          <button class="btn btn-warning btn" [routerLink]="['/department/update', dept.dept_Id]">Update</button>
+          <button class="btn btn-danger btn" [routerLink]="['/department/delete', dept.dept_Id]">Delete</button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

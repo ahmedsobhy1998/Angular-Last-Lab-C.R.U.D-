@@ -1,0 +1,21 @@
+<section class="container mt-3">
+  <h3>Update Student</h3>
+  <form (ngSubmit)="updateStudent()" class="border p-3 rounded bg-light">
+    <label>ID</label>
+    <input type="number" [(ngModel)]="student.id" name="id" class="form-control mb-2" readonly />
+
+    <label>Name</label>
+    <input type="text" [(ngModel)]="student.firstName" name="firstName" class="form-control mb-2" />
+
+    <label>Age</label>
+    <input type="number" [(ngModel)]="student.age" name="age" class="form-control mb-2" />
+
+    <label>Major</label>
+    <input type="text" [(ngModel)]="student.major" name="major" class="form-control mb-2" />
+
+    <label>Status</label>
+    <input type="checkbox" [(ngModel)]="student.isActive" name="isActive" class="form-check-input mb-3 ms-2" />
+
+    <button class="btn btn-success">Update</button>
+  </form>
+</section>

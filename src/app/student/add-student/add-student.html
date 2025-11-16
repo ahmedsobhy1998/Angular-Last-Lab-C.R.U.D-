@@ -1,0 +1,28 @@
+<section>
+    <div class="container mt-3">
+        <h1>Add Student</h1>
+        <form (ngSubmit)="addStudent()" class="border p-3 rounded bg-light">
+            <label for="id">ID</label>
+            <input type="number" [(ngModel)]="newStudent.id" name="id" placeholder="ID" class="form-control mb-2" />
+
+            <label for="name">Name</label>
+            <input type="text" [(ngModel)]="newStudent.firstName" name="name" placeholder="Name"
+                class="form-control mb-2" />
+
+            <label for="age">Age</label>
+            <input type="number" [(ngModel)]="newStudent.age" name="age" placeholder="Age" class="form-control mb-2" />
+
+            <label for="major">Major</label>
+            <input type="text" [(ngModel)]="newStudent.major" name="major" placeholder="Major"
+                class="form-control mb-2" />
+
+            <label for="major">Status</label>
+            <div class="form-check mb-2">
+                <input type="checkbox" [(ngModel)]="newStudent.isActive" name="isActive" class="form-check-input" />
+                <label class="form-check-label">Active</label>
+            </div>
+            <button class="btn btn-primary">Add</button>
+        </form>
+    </div>
+
+</section>

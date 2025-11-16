@@ -1,0 +1,13 @@
+<div class="container mt-3" *ngIf="dept">
+  <h3>Department Details</h3>
+  <ul class="list-group">
+    <li class="list-group-item"><strong>ID:</strong> {{ dept.dept_Id }}</li>
+    <li class="list-group-item"><strong>Name:</strong> {{ dept.dept_Name }}</li>
+    <li class="list-group-item"><strong>Location:</strong> {{ dept.dept_Loc }}</li>
+    <li class="list-group-item"><strong>Capacity:</strong> {{ dept.dept_Cap }}</li>
+  </ul>
+</div>
+
+<div *ngIf="!dept" class="alert alert-warning mt-3">
+  Department not found!
+</div>

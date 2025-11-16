@@ -1,0 +1,7 @@
+    <div class="container mt-3">
+      <h3>Delete Department</h3>
+      <form (ngSubmit)="deleteDepartment()" class="border p-3 rounded bg-light">
+        <input type="number" [(ngModel)]="deptId" name="id" placeholder="Enter Department ID" class="form-control mb-2" />
+        <button class="btn btn-danger">Delete</button>
+      </form>
+    </div>

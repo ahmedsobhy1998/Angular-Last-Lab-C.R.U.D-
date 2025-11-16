@@ -1,0 +1,22 @@
+<section>
+    <div class="container mt-3">
+        <h1>Update Department</h1>
+        <form (ngSubmit)="updateDepartment()" class="border p-3 rounded bg-light">
+            <label for="id"> Dept. Id</label>
+            <input type="number" [(ngModel)]="dept.dept_Id" name="id" placeholder="Enter Department ID"
+                class="form-control mb-2" />
+
+            <label for="name"> Dept. Name</label>
+            <input type="text" [(ngModel)]="dept.dept_Name" name="name" placeholder="New Name"
+                class="form-control mb-2" />
+
+            <label for="id"> Dept. Location</label>
+            <input type="text" [(ngModel)]="dept.dept_Loc" name="loc" placeholder="New Location"
+                class="form-control mb-2" />
+            <label for="cap"> Dept. Capacity</label>
+            <input type="number" [(ngModel)]="dept.dept_Cap" name="cap" placeholder="New Capacity"
+                class="form-control mb-2" />
+            <button class="btn btn-success">Update</button>
+        </form>
+    </div>
+</section>

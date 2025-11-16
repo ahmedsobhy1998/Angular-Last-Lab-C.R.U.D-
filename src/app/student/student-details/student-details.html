@@ -1,0 +1,23 @@
+<div class="container mt-3" *ngIf="student; else notFound">
+  <h3>Student Details</h3>
+  <ul class="list-group">
+    <li class="list-group-item"><strong>ID:</strong> {{ student.id }}</li>
+    <li class="list-group-item"><strong>Name:</strong> {{ student.firstName }}</li>
+    <li class="list-group-item"><strong>Age:</strong> {{ student.age }}</li>
+    <li class="list-group-item"><strong>Major:</strong> {{ student.major }}</li>
+    <li class="list-group-item">
+      <strong>Active:</strong>
+      <span
+        class="badge"
+        [class.bg-success]="student.isActive"
+        [class.bg-danger]="!student.isActive"
+      >
+        {{ student.isActive ? 'Yes' : 'No' }}
+      </span>
+    </li>
+  </ul>
+</div>
+
+<ng-template #notFound>
+  <div class="alert alert-warning mt-3">Student not found!</div>
+</ng-template>
